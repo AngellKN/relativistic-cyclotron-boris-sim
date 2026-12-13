@@ -79,8 +79,10 @@ Introducing weak magnetic focusing ($`n = 0.003`$) suppresses vertical drift los
 ## Repository Structure
 
 ```text
-├── ciclotron_simulation.cpp                # Relativistic Boris pusher & OpenMP Monte Carlo simulation
-├── graficar.py                             # Data processing and plotting script (NumPy, Pandas, Matplotlib)
+├── src/
+│   └── ciclotron_simulation.cpp            # Relativistic Boris pusher & OpenMP Monte Carlo simulation
+├── scripts/
+│   └── graficar.py                         # Data processing and plotting script (NumPy, Pandas, Matplotlib)
 ├── csv/
 │   ├── trayectoria.csv                     # 3D trajectory (t, x, y, z) of the witness proton (id = 0)
 │   └── haz_salida.csv                      # Final extraction status, radius, axial position, and energy (MeV)
@@ -97,7 +99,7 @@ Introducing weak magnetic focusing ($`n = 0.003`$) suppresses vertical drift los
 Requires a C++17 (or newer) compiler with OpenMP support (`g++` or `clang++`):
 
 ```bash
-g++ -O3 -fopenmp -march=native ciclotron_simulation.cpp -o cyclotron_sim
+g++ -O3 -fopenmp -march=native src/ciclotron_simulation.cpp -o cyclotron_sim
 ./cyclotron_sim
 ```
 *(Note: The executable outputs `trayectoria.csv` and `haz_salida.csv` in the working directory. Move them into `csv/` before running the visualization script if needed).*
@@ -106,7 +108,7 @@ g++ -O3 -fopenmp -march=native ciclotron_simulation.cpp -o cyclotron_sim
 Requires `numpy`, `pandas`, and `matplotlib`:
 
 ```bash
-python graficar.py
+python scripts/graficar.py
 ```
 
 ---
