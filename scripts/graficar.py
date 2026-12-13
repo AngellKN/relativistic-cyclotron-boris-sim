@@ -1,9 +1,12 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-df_traj = pd.read_csv("trayectoria.csv")
-df_haz = pd.read_csv("haz_salida.csv")
+CSV_DIR = Path(__file__).resolve().parent.parent / "csv"
+
+df_traj = pd.read_csv(CSV_DIR / "trayectoria.csv")
+df_haz = pd.read_csv(CSV_DIR / "haz_salida.csv")
 
 extraidas = df_haz[df_haz["extraida"] == 1]
 perdidas = df_haz[df_haz["extraida"] == 0]
